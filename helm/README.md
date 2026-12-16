@@ -6,7 +6,7 @@ A Helm chart for installing the `k8s-bridge` custom controller. This controller 
 
 - Kubernetes 1.25+
 - Helm 3.0.0+
-- [cert-manager](https://cert-manager.io/) installed on the cluster (for webhook certificates).
+- [cert-manager](https://cert-manager.io/) installed on the cluster (required by the Slurm Operator webhook).
 - [Slurm Operator](https://github.com/SlinkyProject/slurm-operator) installed on the cluster.
 - [Kueue](https://kueue.sigs.k8s.io/) v0.15+ installed on the cluster (for JobSet management).
 

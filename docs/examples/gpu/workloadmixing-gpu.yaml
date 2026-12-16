@@ -42,7 +42,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: slurmd
-          image: ghcr.io/slinkyproject/slurmd:26.05-ubuntu26.04
+          image: ghcr.io/slinkyproject/slurmd:26.05-ubuntu24.04
           securityContext:
             privileged: true
           env:

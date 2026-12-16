@@ -49,6 +49,7 @@ See the `config/samples/` directory for full examples of configuring the `Worklo
 ## Guides & Documentation
 
 - [Quickstart Guide](docs/quickstart.md): Step-by-step instructions to deploy k8s-bridge and a sample workload mixing cluster.
+- [Existing Infrastructure](docs/existing-infra.md): Add dynamic workload mixing to an existing Slinky Slurm cluster and Kueue deployment.
 - [Priorities and Preemption](docs/priorities-and-preemption.md): Configure partition-based priorities and Kueue preemption for Slurm workloads.
 - [GPU Workloads](docs/gpu-workloads.md): Configure GPU-enabled Slurm partitions and run GPU jobs on Kubernetes.
 - [Pod Annotations](docs/pod-annotations.md): Pass Kubernetes Pod annotations, such as Kueue Topology-Aware Scheduling requests, with Slurm's `--extra` option, and configure Slurm for Topology-Aware Scheduling.
@@ -157,8 +158,10 @@ The GPU E2E tests run against a cluster provisioned with **1x NVIDIA L4 GPU** (e
 To automatically provision a temporary GKE GPU cluster, execute tests, and tear down the infrastructure:
 
 ```sh
-# Copy and configure GCP settings (zone, project, accelerator type)
-cp .env.gpu.example .env
+# Configure GCP settings (GCP_PROJECT is required if no gcloud default is set; see Makefile for optional overrides)
+cat << 'EOF' > .env
+GCP_PROJECT=<PROJECT_ID>
+EOF
 
 # Run automated setup, test execution, and cleanup
 make test-e2e-gpu

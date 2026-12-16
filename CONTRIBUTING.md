@@ -30,7 +30,7 @@ This project follows [Google's Open Source Community Guidelines](https://opensou
 
 ### Prerequisites
 
-- **Go** (version 1.23+)
+- **Go** (version 1.26+)
 - **GNU Make**
 - **Docker** (or compatible container engine like Podman)
 

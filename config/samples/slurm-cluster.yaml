@@ -29,10 +29,6 @@ controller:
 
 restapi:
   replicas: 1
-  slurmrestd:
-    image:
-      repository: gcr.io/gke-release-staging/slinky/slurmrestd
-      tag: 25.11-ubuntu24.04-gke.13
   podSpec:
     nodeSelector:
       cloud.google.com/gke-nodepool: default-pool
