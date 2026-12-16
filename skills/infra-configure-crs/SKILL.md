@@ -29,6 +29,7 @@ description: >-
 | **Priority & Preemption (`prod` / `batch`)** | [docs/priorities-and-preemption.md](../../docs/priorities-and-preemption.md) | `docs/examples/priority-preemption/kueue-resources.yaml` | `docs/examples/priority-preemption/workloadmixing-priority.yaml` |
 | **Pre-Provisioned GPU Workloads** | [docs/gpu-workloads.md](../../docs/gpu-workloads.md) | `docs/examples/gpu/kueue-resources.yaml` | `docs/examples/gpu/workloadmixing-gpu.yaml` |
 | **GKE DWS Flex-Start GPU Workloads** | [docs/gke/gpu-dws-workloads.md](../../docs/gke/gpu-dws-workloads.md) | `docs/examples/gpu-dws/kueue-resources.yaml` | `docs/examples/gpu-dws/workloadmixing-gpu.yaml` |
+| **Pod Annotations (`--extra`) & TAS** | [docs/pod-annotations.md](../../docs/pod-annotations.md) | Kueue TAS `Topology`/`ResourceFlavor` ([docs/pod-annotations.md](../../docs/pod-annotations.md)) | Default `spec.podTemplate.metadata.annotations` + `--extra` ([docs/pod-annotations.md](../../docs/pod-annotations.md)) |
 
 ---
 
@@ -62,7 +63,7 @@ Follow the Slurm installation section in your selected scenario guide from Secti
 
 ### Step 3: Apply the `WorkloadMixing` CR
 Apply the `WorkloadMixing` manifest for your scenario from Section 1 (delete any previous `WorkloadMixing` CR in namespace `slurm` first if switching scenarios on the same cluster).
-- **`podTemplate` merge & mutation rules (`internal/controller/slurmjob/translator.go`):** Only `slurmd` `cpu`/`memory` `requests` (CPU rounded up to `threadsPerCore`, default `2`; memory enforcing the `defaultMemoryPerCPUMB` per-CPU floor), `gpu` `requests`/`limits`, and `slurmdManagedEnvNames` env vars are overwritten. Static `podTemplate` or `LimitRange` `limits` must cover those rounded requests, and extra/sidecar requests must be in `ClusterQueue` `coveredResources`. Custom `/etc/slurm` `volumeMounts` or `--conf-server` `args` skip automatic secret/controller injection. `WorkloadMixing` edits apply only to new `JobSet`s.
+- **`podTemplate` merge & mutation rules (`internal/controller/slurmjob/translator.go`):** `slurmd` `cpu`/`memory` `requests` and `limits` (set equal; CPU rounded up to `threadsPerCore`, default `2`; memory falls back to `defaultMemoryPerCPUMB` per CPU only when Slurm reports `0`), `gpu` `requests`/`limits`, and `slurmdManagedEnvNames` env vars are overwritten per job. Static `slurmd` `cpu`/`memory` `limits` in `spec.podTemplate` act as the partition maximum node size (jobs exceeding them fail translation), `LimitRange` `limits` must cover the calculated requests, and extra/sidecar requests must be in `ClusterQueue` `coveredResources`. Custom `/etc/slurm` `volumeMounts` or `--conf-server` `args` skip automatic secret/controller injection. `WorkloadMixing` edits apply only to new `JobSet`s.
 
 *(Stop here and proceed to Section 4 Verification when configuring partitions or CRs. Run Step 4 only when asked to remove the CRs and Slurm release.)*
 

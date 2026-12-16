@@ -45,7 +45,7 @@ Before editing Go controller, translator, or metrics packages, inspect the targe
    - In `poller.go`, poll once per unique Slinky `ControllerRef` per tick and skip finalized `JobSet`s.
    - In `slurmjob_controller.go` and `slurm_utils.go`, preserve explicit user/admin hold deferral (`isJobExplicitlyHeld` in `translator.go`), idempotent `JobSet` creation, `JobTranslationFailed` events, and deleting-`JobSet` finalization when the Slurm job, `WorkloadMixing`, or `Controller` is gone (`fetchState` / `releaseFinalizerForDeletingJobSet`).
 3. **`JobSet` Translation (`internal/controller/slurmjob/translator.go`):**
-   - Keep `Label*` and `FinalizerJobSet` constants in `translator.go` as the single source of truth (select `JobSet`s/pods by `LabelSlurmJobID` rather than lossy `LabelSlurmJobName`; see `slurmJobNameLabelValue`).
+   - Keep `Label*`, `AnnotationSlurmController`, and `FinalizerJobSet` constants in `translator.go` as the single source of truth (select `JobSet`s/pods by `LabelSlurmJobID` rather than lossy `LabelSlurmJobName`; see `slurmJobNameLabelValue`).
    - Preserve `podTemplate` merge and injection semantics in `resolvePodResources`, `mergeContainerResources`, `injectSlurmVolumes`, `appendSlurmdArgs`, `injectPreStopHook`, and `injectSlurmdProbes` in `translator.go`.
 4. **Prometheus Metrics (`internal/metrics/metrics.go`):**
    - Register metrics with `metricNamespace` and low-cardinality `label*` constants in `init()`, update `Delete*Metrics` cleanup helpers, and sync `README.md` (`## Metrics & Monitoring`).

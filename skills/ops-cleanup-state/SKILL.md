@@ -62,7 +62,7 @@ Delete the `JobSet` using `--cascade=foreground --wait=true`:
     --cascade=foreground --wait=true --timeout=60s
   ```
 
-If a `JobSet` is stuck in `Terminating` (or leaked) while `k8s-bridge` is running, ensure its `k8s-bridge.x-k8s.io/slurm-job-id` label and `WorkloadMixing` `ownerReferences` (`uid`) are intact so `k8s-bridge` removes `k8s-bridge.x-k8s.io/slurm-node-cleanup` (if already removed, check child `Job`/`Pod` objects for custom finalizers blocking `foregroundDeletion`). If `k8s-bridge` was uninstalled, remove only `k8s-bridge.x-k8s.io/slurm-node-cleanup` via the `jq` pipeline in [README.md](../../README.md) (`## Cleanup`, keeping `jobset.x-k8s.io/jobset-controller`) and run Step 4.
+If a `JobSet` is stuck in `Terminating` (or leaked) while `k8s-bridge` is running, ensure its `k8s-bridge.x-k8s.io/slurm-job-id` label, `WorkloadMixing` `ownerReferences`, and `k8s-bridge.x-k8s.io/slurm-controller` annotation (used to cancel Slurm jobs and delete dynamic nodes even after the parent `WorkloadMixing` is deleted or recreated) are intact so `k8s-bridge` removes `k8s-bridge.x-k8s.io/slurm-node-cleanup` (if already removed, check child `Job`/`Pod` objects for custom finalizers blocking `foregroundDeletion`). If `k8s-bridge` was uninstalled, remove only `k8s-bridge.x-k8s.io/slurm-node-cleanup` via the `jq` pipeline in [README.md](../../README.md) (`## Cleanup`, keeping `jobset.x-k8s.io/jobset-controller`) and run Step 4.
 
 ### Step 3: Terminate Remaining Child `Jobs` and Dynamic `slurmd` Pods
 If child `Jobs` or worker pods remain after `JobSet` deletion, delete them gracefully:
